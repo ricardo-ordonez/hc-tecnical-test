@@ -3,7 +3,7 @@ class AppConstants {
 
   static const String baseUrl = 'https://www.homecenter.com.co/s/search/v1/soco/';
   static const int priceGroup = 10;
-  static const int pageSize = 20;
+  static const int pageSize = 40;
 
   static const List<String> searchSuggestions = [
     'Taladros',

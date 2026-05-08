@@ -7,6 +7,8 @@ environment:
   sdk: ^3.11.1
 
 dependencies:
+  dio: ^5.9.2
+  dio_cache_interceptor: ^4.0.6
   equatable: ^2.0.8
   flutter:
     sdk: flutter
