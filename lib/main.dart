@@ -1,18 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:technical_test/core/di/service_locator.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initDependencies();
+  runApp(const HomecenterApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class HomecenterApp extends StatelessWidget {
+  const HomecenterApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: Center(child: const Text('Flutter Demo Home Page')),
+      title: 'Homecenter',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.blue,
+        useMaterial3: true,
+        brightness: Brightness.light,
+      ),
+      home: const Scaffold(
+        body: Center(
+          child: Text('Homecenter App'),
+        ),
+      ),
     );
   }
 }
