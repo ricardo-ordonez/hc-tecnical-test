@@ -7,6 +7,7 @@ environment:
   sdk: ^3.11.1
 
 dependencies:
+  bloc: ^9.2.0
   dio: ^5.9.2
   dio_cache_interceptor: ^4.0.6
   drift: ^2.33.0
@@ -14,10 +15,13 @@ dependencies:
   equatable: ^2.0.8
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
   get_it: ^9.2.1
   path_provider: ^2.1.5
+  stream_transform: ^2.1.1
 
 dev_dependencies:
+  bloc_test: ^10.0.0
   build_runner: ^2.15.0
   drift_dev: ^2.33.0
   flutter_test:
