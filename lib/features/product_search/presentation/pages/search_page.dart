@@ -78,7 +78,7 @@ class SearchPage extends StatelessWidget {
                 child: Text(
                   isHeavy
                       ? 'Jank ON — bloquea hilo principal'
-                      : 'Jank OFF — usa isolate (compute)',
+                      : 'Jank OFF',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,

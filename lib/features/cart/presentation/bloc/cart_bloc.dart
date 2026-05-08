@@ -56,8 +56,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     final heavyOperationData = {'price': event.product.price, 'quantity': 1};
     if (event.performHeavyOperation) {
       CartProcessingHelper.performHeavyOperationSync(heavyOperationData);
-    } else {
-      await CartProcessingHelper.performHeavyOperation(heavyOperationData);
     }
 
     final item = CartItem(product: event.product);
