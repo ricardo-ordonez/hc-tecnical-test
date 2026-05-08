@@ -12,6 +12,7 @@ import 'package:technical_test/features/cart/domain/usecases/update_cart_quantit
 import 'package:technical_test/features/product_search/domain/entities/product.dart';
 
 part 'cart_event.dart';
+
 part 'cart_state.dart';
 
 class CartBloc extends Bloc<CartEvent, CartState> {
@@ -36,27 +37,27 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onCartStarted(
-      CartStarted event,
-      Emitter<CartState> emit,
-      ) async {
+    CartStarted event,
+    Emitter<CartState> emit,
+  ) async {
     emit(const CartLoading());
     await _reloadCart(emit);
   }
 
   Future<void> _onCartItemAdded(
-      CartItemAdded event,
-      Emitter<CartState> emit,
-      ) async {
+    CartItemAdded event,
+    Emitter<CartState> emit,
+  ) async {
     final currentState = state;
     if (currentState is CartLoaded) {
       emit(currentState.copyWith(isProcessing: true));
     }
 
-    if(event.performHeavyOperation){
-      await CartProcessingHelper.performHeavyOperation({
-        'price': event.product.price,
-        'quantity': 1,
-      });
+    final heavyOperationData = {'price': event.product.price, 'quantity': 1};
+    if (event.performHeavyOperation) {
+      CartProcessingHelper.performHeavyOperationSync(heavyOperationData);
+    } else {
+      await CartProcessingHelper.performHeavyOperation(heavyOperationData);
     }
 
     final item = CartItem(product: event.product);
@@ -71,9 +72,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onCartItemRemoved(
-      CartItemRemoved event,
-      Emitter<CartState> emit,
-      ) async {
+    CartItemRemoved event,
+    Emitter<CartState> emit,
+  ) async {
     final result = await removeFromCart(event.localId);
 
     switch (result) {
@@ -85,9 +86,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onCartItemQuantityUpdated(
-      CartItemQuantityUpdated event,
-      Emitter<CartState> emit,
-      ) async {
+    CartItemQuantityUpdated event,
+    Emitter<CartState> emit,
+  ) async {
     if (event.quantity <= 0) {
       add(CartItemRemoved(event.localId));
       return;
@@ -108,9 +109,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onCartCleared(
-      CartCleared event,
-      Emitter<CartState> emit,
-      ) async {
+    CartCleared event,
+    Emitter<CartState> emit,
+  ) async {
     final result = await clearCart(const NoParams());
 
     switch (result) {
